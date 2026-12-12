@@ -1,0 +1,13 @@
+{
+  "name": "Pipcodes — Learn to Code",
+  "short_name": "Pipcodes",
+  "description": "Free, beginner-friendly coding lessons with Pip. Learn HTML, CSS and JavaScript a little every day.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF7EF",
+  "theme_color": "#0F766E",
+  "icons": [
+    { "src": "assets/pipcodes-icon.png", "sizes": "1080x1080", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
