@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pipcodes — Learn to Code, a Little Every Day | Free Beginner Coding Lessons</title>
+<title>Pipcodes: Learn to Code, a Little Every Day | Free Beginner Coding Lessons</title>
 <meta name="description" content="Pipcodes makes learning to code fun and simple. Free, beginner-friendly HTML, CSS and JavaScript lessons in bite-sized daily videos, hosted by Pip. Start coding from zero today.">
 <meta name="keywords" content="learn to code, coding for beginners, free coding lessons, learn HTML, learn CSS, learn JavaScript, coding reels, web development for beginners, Pipcodes, Zap Studio, Zap Innovations">
-<meta name="author" content="Pipcodes — a Zap Studio initiative by Zap Innovations">
+<meta name="author" content="Pipcodes">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#0F766E">
 <link rel="canonical" href="https://www.pipcodes.com/">
@@ -14,16 +14,16 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pipcodes">
-<meta property="og:title" content="Pipcodes — Learn to Code, a Little Every Day">
+<meta property="og:title" content="Pipcodes: Learn to Code, a Little Every Day">
 <meta property="og:description" content="Free, beginner-friendly HTML, CSS and JavaScript lessons in fun, bite-sized daily videos hosted by Pip. Start coding from zero.">
 <meta property="og:url" content="https://www.pipcodes.com/">
 <meta property="og:image" content="https://www.pipcodes.com/assets/pipcodes-icon.png">
-<meta property="og:image:alt" content="Pipcodes logo — Pip, the friendly coding mascot">
+<meta property="og:image:alt" content="Pipcodes logo: Pip, the friendly coding mascot">
 <meta property="og:locale" content="en_US">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pipcodes — Learn to Code, a Little Every Day">
+<meta name="twitter:title" content="Pipcodes: Learn to Code, a Little Every Day">
 <meta name="twitter:description" content="Free, beginner-friendly HTML, CSS and JavaScript lessons in fun, bite-sized daily videos hosted by Pip.">
 <meta name="twitter:image" content="https://www.pipcodes.com/assets/pipcodes-icon.png">
 
@@ -105,8 +105,8 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "HTML Lesson 1 — Build Your First Web Page",
-  "description": "Pip explains what a web page is, what an HTML tag is, and builds a first web page step by step — perfect for absolute beginners.",
+  "name": "HTML Lesson 1: Build Your First Web Page",
+  "description": "Pip explains what a web page is, what an HTML tag is, and builds a first web page step by step, perfect for absolute beginners.",
   "thumbnailUrl": "https://www.pipcodes.com/assets/pipcodes-icon.png",
   "uploadDate": "2026-12-12",
   "duration": "PT54S",
@@ -145,7 +145,7 @@
     {
       "@type": "Question",
       "name": "Who makes Pipcodes?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Pipcodes is a learning initiative by Zap Studio, the software and AI studio of Zap Innovations Pvt. Ltd." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Pipcodes is made by a small team who love making coding simple and fun for complete beginners." }
     }
   ]
 }
@@ -177,9 +177,9 @@
       <div class="hero__copy">
         <p class="eyebrow">Free · Beginner friendly · New lesson daily</p>
         <h1>Learn to code,<br><span class="accent">a little every day.</span></h1>
-        <p class="lead">Meet <strong>Pip</strong> — your friendly coding buddy. Pipcodes turns HTML, CSS and JavaScript into short, fun video lessons so you can go from <em>total beginner</em> to building real web pages.</p>
+        <p class="lead">Meet <strong>Pip</strong>, your friendly coding buddy. Pipcodes turns HTML, CSS and JavaScript into short, fun video lessons so you can go from <em>total beginner</em> to building real web pages.</p>
         <div class="hero__cta">
-          <a class="btn btn--primary" href="#lesson-1">▶ Start with Lesson 1</a>
+          <a class="btn btn--primary" href="#lesson-1"><span class="btn__ico">▶</span> Start with Lesson 1</a>
           <a class="btn btn--ghost" href="https://www.instagram.com/pipcodes/" target="_blank" rel="noopener">Follow on Instagram</a>
         </div>
         <ul class="hero__chips" aria-label="Topics">
@@ -187,14 +187,17 @@
         </ul>
       </div>
 
-      <div class="hero__art" aria-hidden="true">
-        <span class="glyph glyph--1">&lt;/&gt;</span>
-        <span class="glyph glyph--2">{ }</span>
-        <span class="glyph glyph--3">=&gt;</span>
-        <span class="glyph glyph--4">&lt;h1&gt;</span>
+      <div class="hero__art">
+        <span class="blob blob--1" aria-hidden="true"></span>
+        <span class="blob blob--2" aria-hidden="true"></span>
+        <span class="glyph glyph--1" aria-hidden="true">&lt;/&gt;</span>
+        <span class="glyph glyph--2" aria-hidden="true">{ }</span>
+        <span class="glyph glyph--3" aria-hidden="true">=&gt;</span>
+        <span class="glyph glyph--4" aria-hidden="true">&lt;h1&gt;</span>
         <div class="pip-stage">
+          <div class="pip-bubble" id="pipBubble" aria-hidden="true">Hi there!</div>
           <!-- Animated Pip mascot (the character from the videos) -->
-          <svg class="pip" viewBox="0 0 420 460" role="img" aria-label="Pip, the Pipcodes mascot, waving">
+          <svg class="pip" viewBox="0 0 420 460" role="img" aria-label="Pip, the Pipcodes mascot, smiling and waving">
             <ellipse class="pip__shadow" cx="210" cy="430" rx="120" ry="20"/>
             <g class="pip__body">
               <!-- feet -->
@@ -257,8 +260,8 @@
       </div>
       <div class="lesson__copy">
         <p class="eyebrow">Lesson 1 · HTML basics</p>
-        <h2>Build your first web page — from zero</h2>
-        <p>In under a minute, Pip explains what a web page really is, what an HTML <em>tag</em> does, and then builds a real page step by step. No setup, no jargon — just press play.</p>
+        <h2>Build your first web page, from zero</h2>
+        <p>In under a minute, Pip explains what a web page really is, what an HTML <em>tag</em> does, and then builds a real page step by step. No setup, no jargon. Just press play.</p>
         <ul class="ticks">
           <li>What a web page is</li>
           <li>How opening &amp; closing tags work</li>
@@ -266,7 +269,7 @@
         </ul>
         <div class="lesson__cta">
           <a class="btn btn--primary" href="https://www.instagram.com/pipcodes/" target="_blank" rel="noopener">Watch the full series</a>
-          <button class="btn btn--ghost" id="playBtn" type="button">▶ Play preview</button>
+          <button class="btn btn--ghost" id="playBtn" type="button"><span class="btn__ico">▶</span> Play preview</button>
         </div>
       </div>
     </div>
@@ -281,7 +284,7 @@
         <article class="card">
           <div class="card__ico">&lt;/&gt;</div>
           <h3>HTML</h3>
-          <p>Structure web pages with headings, text, links, images and lists — the skeleton of every website.</p>
+          <p>Structure web pages with headings, text, links, images and lists, the skeleton of every website.</p>
         </article>
         <article class="card">
           <div class="card__ico">#</div>
@@ -291,7 +294,7 @@
         <article class="card">
           <div class="card__ico">{ }</div>
           <h3>JavaScript</h3>
-          <p>Bring pages to life — buttons that react, text that changes, and your first tiny apps.</p>
+          <p>Bring pages to life: buttons that react, text that changes, and your first tiny apps.</p>
         </article>
         <article class="card">
           <div class="card__ico">★</div>
@@ -324,11 +327,11 @@
       </details>
       <details>
         <summary>Is Pipcodes free?</summary>
-        <p>Yes — every lesson is completely free to watch and follow. New lessons are posted every day on Instagram <a href="https://www.instagram.com/pipcodes/" target="_blank" rel="noopener">@pipcodes</a>.</p>
+        <p>Yes! Every lesson is completely free to watch and follow. New lessons are posted every day on Instagram <a href="https://www.instagram.com/pipcodes/" target="_blank" rel="noopener">@pipcodes</a>.</p>
       </details>
       <details>
         <summary>Do I need any experience to start?</summary>
-        <p>None at all. Pipcodes is made for absolute beginners — the first lesson starts from zero and explains what a web page and an HTML tag are before you write any code.</p>
+        <p>None at all. Pipcodes is made for absolute beginners. The first lesson starts from zero and explains what a web page and an HTML tag are before you write any code.</p>
       </details>
       <details>
         <summary>What will I learn?</summary>
@@ -336,7 +339,7 @@
       </details>
       <details>
         <summary>Who makes Pipcodes?</summary>
-        <p>Pipcodes is a learning initiative by <strong>Zap Studio</strong>, the software &amp; AI studio of <a href="https://zapinnovations.in/" target="_blank" rel="noopener">Zap Innovations</a>.</p>
+        <p>Pipcodes is made by a small team who love making coding simple and fun for complete beginners.</p>
       </details>
     </div>
   </section>
@@ -346,7 +349,7 @@
     <div class="wrap cta__inner">
       <h2>Ready to write your first line of code?</h2>
       <p>Follow Pip and get a new bite-sized lesson every single day.</p>
-      <a class="btn btn--light" href="https://www.instagram.com/pipcodes/" target="_blank" rel="noopener">Follow @pipcodes →</a>
+      <a class="btn btn--light" href="https://www.instagram.com/pipcodes/" target="_blank" rel="noopener">Follow @pipcodes</a>
     </div>
   </section>
 
@@ -366,7 +369,7 @@
     </nav>
   </div>
   <div class="wrap footer__legal">
-    <p>© <span id="year">2026</span> Pipcodes · a <a href="https://zapinnovations.in/" target="_blank" rel="noopener">Zap Studio</a> initiative by <a href="https://zapinnovations.in/" target="_blank" rel="noopener">Zap Innovations</a>. Made with care for new coders.</p>
+    <p>© <span id="year">2026</span> Pipcodes. Keep coding, one little lesson at a time.</p>
   </div>
 </footer>
 

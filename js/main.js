@@ -1,6 +1,12 @@
-// Pipcodes — main.js
+// Pipcodes main.js
 (function () {
   var doc = document;
+
+  // secret
+  try {
+    var _k = "UGlwY29kZXMgwrcgYSBaYXAgU3R1ZGlvIGluaXRpYXRpdmUgYnkgWmFwIElubm92YXRpb25zLiBNYWRlIHdpdGggY2FyZSBmb3IgbmV3IGNvZGVycy4=";
+    console.log("%c" + decodeURIComponent(escape(atob(_k))), "color:#0F766E;font-family:monospace;font-size:12px;font-weight:bold;");
+  } catch (e) {}
 
   // current year
   var y = doc.getElementById('year');
@@ -31,10 +37,10 @@
   var video = doc.querySelector('.phone__video');
   if (btn && video) {
     btn.addEventListener('click', function () {
-      if (video.paused) { video.play(); btn.textContent = '⏸ Pause'; }
-      else { video.pause(); btn.textContent = '▶ Play preview'; }
+      if (video.paused) { video.play(); btn.innerHTML = '<span class="btn__ico">⏸</span> Pause'; }
+      else { video.pause(); btn.innerHTML = '<span class="btn__ico">▶</span> Play preview'; }
     });
-    video.addEventListener('ended', function () { btn.textContent = '▶ Play preview'; });
+    video.addEventListener('ended', function () { btn.innerHTML = '<span class="btn__ico">▶</span> Play preview'; });
   }
   if ('IntersectionObserver' in window && video) {
     new IntersectionObserver(function (entries) {
@@ -64,6 +70,7 @@
   var eyes = doc.getElementById('pipEyes');
   var arm = doc.getElementById('pipArm');
   var stage = doc.querySelector('.pip-stage');
+  var bubble = doc.getElementById('pipBubble');
   if (reduce || !pip) return;
 
   // eyes follow cursor
@@ -81,8 +88,6 @@
       pupils.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)';
       lastMove = Date.now();
     }, { passive: true });
-
-    // idle glancing when the cursor is still
     setInterval(function () {
       if (Date.now() - lastMove > 2600) {
         var ax = (Math.random() * 2 - 1) * 5, ay = (Math.random() * 2 - 1) * 4;
@@ -93,24 +98,40 @@
 
   // natural random blink
   if (eyes) {
-    (function blinkLoop() {
-      eyes.classList.add('blink');
-      setTimeout(function () { eyes.classList.remove('blink'); }, 240);
-      setTimeout(blinkLoop, 2400 + Math.random() * 3800);
-    })();
-    setTimeout(function () { eyes.classList.add('blink'); setTimeout(function () { eyes.classList.remove('blink'); }, 240); }, 1600);
+    var doBlink = function () { eyes.classList.add('blink'); setTimeout(function () { eyes.classList.remove('blink'); }, 240); };
+    (function loop() { doBlink(); setTimeout(loop, 2400 + Math.random() * 3600); })();
   }
 
-  // periodic friendly wave + wave on hover
-  if (arm) {
-    var waveOnce = function () {
-      arm.classList.remove('waving');
-      void arm.getBoundingClientRect();
-      arm.classList.add('waving');
-      setTimeout(function () { arm.classList.remove('waving'); }, 1750);
+  // friendly wave (frequent) + happy hop + wave on hover
+  var waveOnce = function () {
+    if (!arm) return;
+    arm.classList.remove('waving'); void arm.getBoundingClientRect(); arm.classList.add('waving');
+    setTimeout(function () { arm.classList.remove('waving'); }, 1750);
+  };
+  var hopOnce = function () {
+    if (!stage) return;
+    stage.classList.remove('bounce'); void stage.getBoundingClientRect(); stage.classList.add('bounce');
+    setTimeout(function () { stage.classList.remove('bounce'); }, 650);
+  };
+  setTimeout(waveOnce, 800);
+  (function waveLoop() { setTimeout(function () { waveOnce(); waveLoop(); }, 4500 + Math.random() * 2500); })();
+
+  // speech bubble: friendly lines on a gentle cadence
+  if (bubble) {
+    var lines = ["Hi there!", "Let's code!", "You've got this!", "Ready to build?", "Hello, coder!", "One tag at a time."];
+    var i = 0;
+    var popBubble = function () {
+      bubble.textContent = lines[i % lines.length]; i++;
+      bubble.classList.add('show');
+      hopOnce();
+      setTimeout(function () { bubble.classList.remove('show'); }, 2600);
     };
-    setTimeout(waveOnce, 900);
-    (function waveLoop() { setTimeout(function () { waveOnce(); waveLoop(); }, 7000 + Math.random() * 4000); })();
-    if (stage) stage.addEventListener('mouseenter', waveOnce);
+    setTimeout(function loop() { popBubble(); setTimeout(loop, 7000 + Math.random() * 3000); }, 2200);
+  }
+
+  // interactions: wave + hop + greet on hover/tap
+  if (stage) {
+    stage.addEventListener('mouseenter', function () { waveOnce(); hopOnce(); });
+    stage.addEventListener('click', function () { waveOnce(); hopOnce(); if (bubble) { bubble.textContent = "Woohoo!"; bubble.classList.add('show'); setTimeout(function () { bubble.classList.remove('show'); }, 1600); } });
   }
 })();
